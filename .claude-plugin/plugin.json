@@ -1,5 +1,6 @@
 {
   "name": "jurisnet",
+  "displayName": "JurisNet",
   "version": "0.1.0",
   "description": "Research Latin American law from official sources: legislation, court decisions and regulations from Argentina, Brazil, Chile and Mexico, with citations and official links.",
   "author": {
@@ -20,5 +21,9 @@
     "legislation",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://www.jurisnet.ai/en/privacy"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.jurisnet.ai/en/docs",
+  "supportUrl": "https://www.jurisnet.ai/en/support",
+  "privacyPolicyUrl": "https://www.jurisnet.ai/en/privacy",
+  "termsOfServiceUrl": "https://www.jurisnet.ai/en/terms"
 }

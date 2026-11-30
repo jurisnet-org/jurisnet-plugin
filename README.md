@@ -78,7 +78,7 @@ The MCP server also accepts `Authorization: Bearer <key>`. A REST API with the s
 
 ## Tools
 
-The server exposes five read-only tools, which the skills use:
+The server exposes five tools. Four only read. `report_feedback` sends a report to the JurisNet team and is marked as a write tool.
 
 | Tool | What it does |
 |---|---|
