@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "jurisnet",
+  "description": "JurisNet plugin for Claude: Latin American legal research from official sources",
+  "owner": {
+    "name": "JurisNet",
+    "url": "https://www.jurisnet.ai"
+  },
+  "plugins": [
+    {
+      "name": "jurisnet",
+      "source": "./",
+      "description": "Research Latin American law from official sources: legislation, court decisions and regulations from Argentina, Brazil, Chile and Mexico, with citations and official links.",
+      "version": "0.1.0",
+      "author": {
+        "name": "JurisNet"
+      },
+      "homepage": "https://www.jurisnet.ai/en/docs",
+      "repository": "https://github.com/jurisnet-org/jurisnet-plugin",
+      "license": "MIT",
+      "keywords": ["legal", "law", "latam", "argentina", "brazil", "chile", "mexico", "case-law", "legislation", "mcp"],
+      "category": "legal"
+    }
+  ]
+}
