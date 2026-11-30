@@ -13,7 +13,7 @@ Correct answer: the latest amending law is Ley 27.802 (2026), found by the date 
 ## Ley 24.240 (Defensa del Consumidor): relations complete
 
 1. `search(country="AR", tipo_norma="Ley", numero_norma="24240")` → id 74702.
-2. `get_relations(id=74702, direction="modificada_por", tipo_norma="Ley", limit=100)` → 18 laws; the latest by date is Ley 27.701 (budget law, 2022-11-16). With `tipo_norma="Decreto"`: 13 decrees, including the regulating Decreto 1798/1994. One entry (Decreto 731/2024, on tips under the labour law) does not look related: confirm before listing it.
+2. `get_relations(id=74702, direction="modificada_por", tipo_norma="Ley", limit=100)` → 18 laws; the latest by date is Ley 27.701 (budget law, 2022-11-16). With `tipo_norma="Decreto"`: 13 decrees, including the regulating Decreto 1798/1994. The official source lists norms that modify *or complement* the law, so not every entry is an amendment: Decreto 55/2025 dissolves a body the law created, and Decreto 731/2024 (on tips under the labour law) is linked by the source itself although its title is unrelated. Confirm with `get_document` before calling either an amendment.
 3. `search(query="modificacion ley 24.240", country="AR", source="AR/InfoLEG", date_from="2022-11-16")` → no law amending 24.240 after 2022. Results include Decreto 377/2026, which amends the regulating decree (Decreto 1798/1995), not the law.
 4. The consolidated text's latest note is "(Artículo sustituido por art. 119 de la Ley N° 27.701 B.O. 1/12/2022.)" on article 47 — consistent with step 2.
 

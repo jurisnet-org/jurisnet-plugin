@@ -28,7 +28,7 @@ Take the `id` of the result whose `version.kind` is `consolidated` (the updated 
 get_relations(id=<id>, direction="modificada_por", tipo_norma="Ley", limit=100)
 ```
 
-- `direction`: `modificada_por` lists norms that amended this one; `modifica_a` lists norms this one amended; `both` lists both.
+- `direction`: `modificada_por` lists norms that modify or complement this one (the official source's own definition: regulations, related decrees and dissolutions of bodies the law created appear too); `modifica_a` lists norms this one modifies or complements; `both` lists both.
 - Always pass `tipo_norma` for well-known laws. Without it the list can run to hundreds of entries, mostly resolutions that touch the norm in passing. Run "Ley" first, then "Decreto" if the user asks about executive changes.
 - Follow `next_cursor` with the same `tipo_norma` until it is null.
 - The list is not in date order. Sort it by `date` before presenting it.
@@ -45,7 +45,7 @@ search(query="modificacion ley 20.744", country="AR", source="AR/InfoLEG", date_
 - Use "modificacion" plus the law's number with its dot ("20.744"), or the law's common name.
 - Results also include norms that only cite the law (collective agreements, regulations). Keep only laws and decrees whose title or snippet says they modify the norm (for example "Modificaciones a la Ley de Contrato de Trabajo Ley N° 20.744"). Confirm each with `get_document` and quote the passage.
 - When the date search is inconclusive, or the user wants the history of one article, read the consolidated text: each changed article carries a note such as "(Artículo sustituido por art. 2° de la Ley N° 26.361 B.O. 7/4/2008)". A law cited in those notes and missing from step 2 is an amendment the relations data does not list yet. Reading a long law takes one call per 20,000 characters, so read only the articles needed when the text is long.
-- Treat each relation as a lead, not proof: if a title looks unrelated to the norm, confirm with `get_document` before listing it as an amendment.
+- Treat each relation as a lead, not proof: the list mirrors the official source's links, which include complementing norms and occasionally an odd link. Before calling an entry an amendment, confirm with `get_document` that its text modifies the norm; otherwise list it as "related (complements)".
 
 ### 4. Read what changed
 
