@@ -5,7 +5,7 @@ Research Latin American law from official sources inside Claude Code and Cowork.
 | Skill | Use it for | Example request |
 |---|---|---|
 | `find-norm` | Getting a specific law or decree by its number | "Find Ley 24.240 and show me article 4" |
-| `track-amendments` | Which norms amended an Argentine law, including recent ones | "Qué leyes modificaron la Ley de Contrato de Trabajo?" |
+| `track-amendments` | Which norms amended an Argentine law, including recent ones; the reforms of a Mexican federal law | "Qué leyes modificaron la Ley de Contrato de Trabajo?" |
 | `case-law-research` | Court decisions on a topic, with citations and official links | "STJ case law on damages for flight delays since 2023" |
 | `coverage-map` | Which sources, courts and dates the account can search | "What sources do you have for Brazil?" |
 
@@ -85,7 +85,7 @@ The server exposes five tools. Four only read. `report_feedback` sends a report 
 | `list_sources` | Countries and sources on your account, with document counts and last update |
 | `search` | Keyword search with country, source, type and date filters; exact number filter for Argentine national norms |
 | `get_document` | A document's text, citation, official link and licence notice |
-| `get_relations` | Norms that amend, or are amended by, an Argentine national norm |
+| `get_relations` | Norms that amend, or are amended by, an Argentine national norm; the reforms of a Mexican federal law, each with its date, the articles it touched and the decree that published it |
 | `report_feedback` | Report a wrong or missing result to the JurisNet team |
 
 ## Good results, in short

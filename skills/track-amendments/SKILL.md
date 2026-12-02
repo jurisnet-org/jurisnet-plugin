@@ -1,16 +1,21 @@
 ---
 name: track-amendments
-description: This skill should be used when the user asks which norms amended an Argentine law or decree, or what a norm changed, for example "what laws amended the Ley de Contrato de Trabajo", "latest reforms to Ley 24.240", "qué leyes modificaron la Ley 20.744", "¿qué modifica la Ley 27.742?", "amendment history of the DNU 70/2023" or "is article 245 LCT still the original text". It chains the JurisNet search, relations and document tools and checks for amendments newer than the relations data.
+description: This skill should be used when the user asks which norms amended an Argentine law or decree, what a norm changed, or which reforms a Mexican federal law has had, for example "what laws amended the Ley de Contrato de Trabajo", "latest reforms to Ley 24.240", "qué leyes modificaron la Ley 20.744", "¿qué modifica la Ley 27.742?", "amendment history of the DNU 70/2023", "reformas a la Ley Federal del Trabajo" or "is article 245 LCT still the original text". It chains the JurisNet search, relations and document tools and checks for amendments newer than the relations data.
 version: 0.1.0
 ---
 
 # Track a law's amendments
 
-Build the amendment history of an Argentine national norm with the JurisNet tools, and check it for recent amendments the relations data may not list yet.
+Build the amendment history of a norm with the JurisNet tools, and check it for recent amendments the data may not list yet.
 
-Relations data exists only for Argentine national norms. For Brazil, Chile or Mexico, tell the user that amendment links are not available, then use the find-norm skill to retrieve the norm and a dated keyword search (step 4 below) to find later norms that cite it.
+Amendment data exists for two kinds of norm:
 
-## Workflow
+- **Argentine national norms**: the norms that amend each one, and the ones it amends. Follow the workflow below.
+- **Mexican federal laws**: every reform, with its date, the articles it touched and the decree that published it. Follow "Mexican federal laws" below.
+
+For any other norm (Brazil, Chile, Argentine provinces, Mexican states), tell the user that amendment data is not available, then use the find-norm skill to retrieve the norm and a dated keyword search (as in step 3 below) to find later norms that cite it.
+
+## Workflow (Argentine national norms)
 
 ### 1. Find the norm's id
 
@@ -58,6 +63,39 @@ For each amendment the user cares about, call `get_document(id)` on the amending
 - State that the list reflects the source's data as of its last update (shown by `list_sources`) and that the official `url` is the place to confirm the current text.
 - Validity: state that a norm is in force only when `version.in_force` is `true`. Otherwise say the source does not state it.
 - When `attribution` is present, show `attribution.notice`.
+
+## Mexican federal laws
+
+### 1. Find the law's id
+
+Call `list_sources(country="MX")` and take the source that holds the federal laws. Search it by the law's name:
+
+```
+search(query="ley federal del trabajo", country="MX", source=<federal laws source>, type="legislation")
+```
+
+Take the `id` of the result whose title is the law itself.
+
+### 2. List its reforms
+
+```
+get_relations(id=<id>)
+```
+
+- `relations` is empty for these laws. The history is in `reforms`, newest first.
+- Each reform has `published_on` (the date it appeared in the Diario Oficial de la Federación), `operations` (`reformado`, `adicionado`, `derogado`, `recorrido`) and `parts` (the articles it touched).
+- `direction` and `tipo_norma` do not apply.
+- The reforms are read from the notes in the law's consolidated text (for example "Artículo reformado DOF 15-12-2015"), so they go as far as that text does. Say so, and give the law's official `url` to confirm the current text.
+
+### 3. Read the decree behind a reform
+
+When a reform has `decree_id`, call `get_document(decree_id)` to read the decree as published, and quote the articles that change the law. When it has no `decree_id`, give the date and the articles touched, and say the decree is not linked.
+
+### 4. Report
+
+- A dated table: date, what was done (`operations`), articles touched, and the decree's official `url` when it is linked.
+- For the history of one article, keep the reforms whose `parts` name it.
+- The validity and attribution rules of step 5 above apply here too.
 
 ## Core rules for every JurisNet call
 
