@@ -1,6 +1,6 @@
 ---
 name: track-amendments
-description: This skill should be used when the user asks which norms amended an Argentine law or decree, what a norm changed, or which reforms a Mexican federal law has had, for example "what laws amended the Ley de Contrato de Trabajo", "latest reforms to Ley 24.240", "qué leyes modificaron la Ley 20.744", "¿qué modifica la Ley 27.742?", "amendment history of the DNU 70/2023", "reformas a la Ley Federal del Trabajo" or "is article 245 LCT still the original text". It chains the JurisNet search, relations and document tools and checks for amendments newer than the relations data.
+description: This skill should be used when the user asks which norms amended an Argentine law or decree, what a norm changed, which reforms a Mexican federal law has had, or which norms amend, repeal or regulate a Brazilian federal norm, for example "what laws amended the Ley de Contrato de Trabajo", "latest reforms to Ley 24.240", "qué leyes modificaron la Ley 20.744", "¿qué modifica la Ley 27.742?", "amendment history of the DNU 70/2023", "reformas a la Ley Federal del Trabajo", "quais normas alteraram a Lei 8.078" or "is article 245 LCT still the original text". It chains the JurisNet search, relations and document tools and checks for amendments newer than the relations data.
 version: 0.1.0
 ---
 
@@ -8,12 +8,13 @@ version: 0.1.0
 
 Build the amendment history of a norm with the JurisNet tools, and check it for recent amendments the data may not list yet.
 
-Amendment data exists for two kinds of norm:
+Amendment data exists for three kinds of norm:
 
 - **Argentine national norms**: the norms that amend each one, and the ones it amends. Follow the workflow below.
 - **Mexican federal laws**: every reform, with its date, the articles it touched and the decree that published it. Follow "Mexican federal laws" below.
+- **Brazilian federal norms**: the norms that amend, repeal or regulate each one, and the provisions they touch. Follow "Brazilian federal norms" below.
 
-For any other norm (Brazil, Chile, Argentine provinces, Mexican states), tell the user that amendment data is not available, then use the find-norm skill to retrieve the norm and a dated keyword search (as in step 3 below) to find later norms that cite it.
+For any other norm (Chile, Argentine provinces, Brazilian or Mexican states), tell the user that amendment data is not available, then use the find-norm skill to retrieve the norm and a dated keyword search (as in step 3 below) to find later norms that cite it.
 
 ## Workflow (Argentine national norms)
 
@@ -96,6 +97,36 @@ When a reform has `decree_id`, call `get_document(decree_id)` to read the decree
 - A dated table: date, what was done (`operations`), articles touched, and the decree's official `url` when it is linked.
 - For the history of one article, keep the reforms whose `parts` name it.
 - The validity and attribution rules of step 5 above apply here too.
+
+## Brazilian federal norms
+
+### 1. Find the norm's id
+
+Call `list_sources(country="BR")` and take the source that holds the federal norms with their text. Search it in Portuguese, by the norm's number or name:
+
+```
+search(query="Lei 8.078", country="BR", source=<federal norms source>, type="legislation")
+```
+
+Take the `id` of the result whose title is the norm itself. Results from a chamber source are bills, not law. A norm found only in another source has no amendment data: say so.
+
+### 2. List the related norms
+
+```
+get_relations(id=<id>, direction="modificada_por", limit=100)
+```
+
+- `modificada_por` lists the later norms that declared something about this one; `modifica_a` lists the norms this one declared something about.
+- Each relation has `relation_type`: `amends`, `repeals`, `regulates` or `other`. Report it as given; do not call a `regulates` or `other` entry an amendment.
+- `relation_label` is the official wording (for example "Declaração de Alteração Permanente") and `parts` lists the provisions touched, when the source lists them.
+- A related norm with `id` null is not in JurisNet: name it by its `title` and say its text is not available here.
+- `tipo_norma` keeps one kind, for example "Lei", "Decreto" or "Medida Provisória". Send it again with each `cursor`, and follow `next_cursor` until it is null.
+
+### 3. Read what changed, and report
+
+- For a related norm with an `id`, call `get_document(id)` and quote the provisions that change the target norm.
+- Report a dated table: norm, date, `relation_type`, provisions touched, official `url`.
+- The data can miss recent norms: say so, and give the norm's official `url` to confirm the current text. The validity and attribution rules of step 5 above apply here too.
 
 ## Core rules for every JurisNet call
 
