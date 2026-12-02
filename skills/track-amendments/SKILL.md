@@ -102,13 +102,13 @@ When a reform has `decree_id`, call `get_document(decree_id)` to read the decree
 
 ### 1. Find the norm's id
 
-Call `list_sources(country="BR")` and take the source that holds the federal norms. Search it in Portuguese, by the norm's number or name:
+Call `list_sources(country="BR")` and take the source that holds the federal norms. Search it by the norm's kind and number only, with the dot ("Lei 8.078"). Add no subject words: this source is matched by title, and titles carry only the kind, number and date.
 
 ```
 search(query="Lei 8.078", country="BR", source=<federal norms source>, type="legislation")
 ```
 
-Take the `id` of the result whose title is the norm itself. Results from a chamber source are bills, not law. If `get_relations` answers that the document has no relations data, the result came from another source: search again in the federal norms source.
+Take the `id` of the result whose title is the norm itself: the same number repeats across kinds and years (a law, a decree-law and old decrees can share it), so check the kind and the date. Results from a chamber source are bills, not law. If `get_relations` answers that the document has no relations data, the result came from another source: search again in the federal norms source.
 
 ### 2. List the related norms
 
@@ -118,6 +118,8 @@ get_relations(id=<id>, direction="modificada_por", limit=100)
 
 - `modificada_por` lists the later norms that declared something about this one; `modifica_a` lists the norms this one declared something about.
 - Each relation has `relation_type`: `amends`, `repeals`, `regulates` or `other`. Report it as given; do not call a `regulates` or `other` entry an amendment.
+- The same norm can appear more than once, with a different `relation_type` each time (for example once as `amends` and once as `repeals`). Keep every entry.
+- The list comes oldest first, so a repeal is usually near the end: read every page before saying whether the norm was repealed.
 - `relation_label` is the official wording (for example "Declaração de Alteração Permanente") and `parts` lists the provisions touched, when the source lists them.
 - A related norm with `id` null is not in JurisNet: name it by its `title` and say its text is not available here.
 - `tipo_norma` keeps one kind, for example "Lei", "Decreto" or "Medida Provisória". Send it again with each `cursor`, and follow `next_cursor` until it is null.
