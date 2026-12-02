@@ -102,13 +102,13 @@ When a reform has `decree_id`, call `get_document(decree_id)` to read the decree
 
 ### 1. Find the norm's id
 
-Call `list_sources(country="BR")` and take the source that holds the federal norms with their text. Search it in Portuguese, by the norm's number or name:
+Call `list_sources(country="BR")` and take the source that holds the federal norms. Search it in Portuguese, by the norm's number or name:
 
 ```
 search(query="Lei 8.078", country="BR", source=<federal norms source>, type="legislation")
 ```
 
-Take the `id` of the result whose title is the norm itself. Results from a chamber source are bills, not law. A norm found only in another source has no amendment data: say so.
+Take the `id` of the result whose title is the norm itself. Results from a chamber source are bills, not law. If `get_relations` answers that the document has no relations data, the result came from another source: search again in the federal norms source.
 
 ### 2. List the related norms
 
